@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insights & Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-morphism px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold gradient-text">AI.Nova</div>
+        <div class="space-x-8 hidden md:flex">
+            <a href="#home" class="hover:text-indigo-400 transition">Home</a>
+            <a href="#blog" class="hover:text-indigo-400 transition">Blog</a>
+            <a href="#flashcards" class="hover:text-indigo-400 transition">Learn</a>
+        </div>
+        <button class="bg-indigo-600 px-5 py-2 rounded-full font-semibold hover:bg-indigo-500 transition">Get Started</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+            The Future of <br><span class="gradient-text">AI-Driven Content</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl text-lg mb-10">
+            Explore articles, insights, and interactive flashcards curated by artificial intelligence to help you master the machine learning landscape.
+        </p>
+        <div class="flex gap-4">
+            <a href="#blog" class="bg-white text-black px-8 py-3 rounded-lg font-bold hover:bg-gray-200 transition">Read Blog</a>
+            <a href="#flashcards" class="border border-gray-700 px-8 py-3 rounded-lg font-bold hover:bg-gray-800 transition">Interactive Cards</a>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-24 px-6 max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold mb-12 flex items-center gap-4">
+            <span class="h-1 w-12 bg-indigo-500"></span> Latest from AI
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Blog Item 1 -->
+            <div class="bg-gray-900 rounded-2xl overflow-hidden group hover:ring-2 ring-indigo-500 transition">
+                <div class="h-48 bg-indigo-900 flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="Neural Network" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Research</span>
+                    <h3 class="text-xl font-semibold mt-2 mb-4">How LLMs Understand Logic</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">An AI-generated deep dive into the transformer architecture and logical reasoning capabilities of modern models.</p>
+                    <a href="#" class="text-indigo-400 font-bold flex items-center gap-2 group-hover:underline">Read Article <span>→</span></a>
+                </div>
+            </div>
+
+            <!-- Blog Item 2 -->
+            <div class="bg-gray-900 rounded-2xl overflow-hidden group hover:ring-2 ring-purple-500 transition">
+                <div class="h-48 bg-purple-900 flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4638d9980?auto=format&fit=crop&w=800&q=80" alt="Ethics" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">Ethics</span>
+                    <h3 class="text-xl font-semibold mt-2 mb-4">The Human-AI Synergy</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Exploring how creative professionals are using AI to enhance productivity without losing their artistic voice.</p>
+                    <a href="#" class="text-purple-400 font-bold flex items-center gap-2 group-hover:underline">Read Article <span>→</span></a>
+                </div>
+            </div>
+
+            <!-- Blog Item 3 -->
+            <div class="bg-gray-900 rounded-2xl overflow-hidden group hover:ring-2 ring-blue-500 transition">
+                <div class="h-48 bg-blue-900 flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" alt="Future" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">Future</span>
+                    <h3 class="text-xl font-semibold mt-2 mb-4">Computing Beyond Binary</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Will quantum computing be the key to achieving true Artificial General Intelligence? A predictive analysis.</p>
+                    <a href="#" class="text-blue-400 font-bold flex items-center gap-2 group-hover:underline">Read Article <span>→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flashcards Section -->
+    <section id="flashcards" class="py-24 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Master AI Concepts</h2>
+                <p class="text-gray-400">Click a card to reveal the definition and details.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="flashcard h-80 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full text-center">
+                        <div class="flashcard-front absolute w-full h-full glass-morphism rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <div class="w-16 h-16 bg-indigo-500/20 rounded-full flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold">Machine Learning</h3>
+                            <p class="text-sm text-gray-500 mt-2">Click to reveal</p>
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-indigo-600 rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <h3 class="text-xl font-bold mb-4">Definition</h3>
+                            <p class="text-sm leading-relaxed">The study of computer algorithms that improve automatically through experience and by the use of data.</p>
+                            <button class="mt-6 text-xs border border-white/30 px-4 py-2 rounded-full hover:bg-white hover:text-indigo-600 transition">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flashcard h-80 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full text-center">
+                        <div class="flashcard-front absolute w-full h-full glass-morphism rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold">Deep Learning</h3>
+                            <p class="text-sm text-gray-500 mt-2">Click to reveal</p>
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-purple-600 rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <h3 class="text-xl font-bold mb-4">Neural Networks</h3>
+                            <p class="text-sm leading-relaxed">A subset of ML based on artificial neural networks with multiple layers (deep) to extract higher-level features.</p>
+                            <button class="mt-6 text-xs border border-white/30 px-4 py-2 rounded-full hover:bg-white hover:text-purple-600 transition">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flashcard h-80 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full text-center">
+                        <div class="flashcard-front absolute w-full h-full glass-morphism rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <div class="w-16 h-16 bg-pink-500/20 rounded-full flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold">NLP</h3>
+                            <p class="text-sm text-gray-500 mt-2">Click to reveal</p>
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-pink-600 rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <h3 class="text-xl font-bold mb-4">Natural Language</h3>
+                            <p class="text-sm leading-relaxed">Techniques used to enable computers to understand, interpret, and generate human language effectively.</p>
+                            <button class="mt-6 text-xs border border-white/30 px-4 py-2 rounded-full hover:bg-white hover:text-pink-600 transition">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flashcard h-80 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full text-center">
+                        <div class="flashcard-front absolute w-full h-full glass-morphism rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            </div>
+                            <h3 class="text-xl font-bold">AI Ethics</h3>
+                            <p class="text-sm text-gray-500 mt-2">Click to reveal</p>
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-green-600 rounded-3xl p-8 flex flex-col justify-center items-center shadow-xl">
+                            <h3 class="text-xl font-bold mb-4">Responsibility</h3>
+                            <p class="text-sm leading-relaxed">A field of ethics that addresses the moral behavior of humans as they design, use, and treat artificial intelligence.</p>
+                            <button class="mt-6 text-xs border border-white/30 px-4 py-2 rounded-full hover:bg-white hover:text-green-600 transition">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800 text-center">
+        <p class="text-gray-500">&copy; 2024 AI.Nova Content Hub. Powered by Artificial Intelligence.</p>
+    </footer>
+
+    <script>
+        // Simple scroll observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+
+        // Prevention of default on empty links
+        document.querySelectorAll('a[href="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
